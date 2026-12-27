@@ -1,11 +1,11 @@
 {
 const NS = 'http://www.w3.org/2000/svg';
 const WL = [
-  {nm: 755, c: '#46d9c8', reach: .30, rel: 1},
+  {nm: 760, c: '#46d9c8', reach: .30, rel: 1},
   {nm: 808, c: '#5b9dff', reach: .48},
-  {nm: 1064, c: '#8bd85e', reach: .72}
+  {nm: 1060, c: '#8bd85e', reach: .72}
 ];
-WL.forEach(w => { w.rel = Math.pow(w.nm / 755, -3.5); });
+WL.forEach(w => { w.rel = Math.pow(w.nm / 760, -3.5); });
 
 /* Mobile navigation */
 const btn = document.querySelector('.menu-btn');
@@ -137,7 +137,7 @@ document.querySelectorAll('.ruler').forEach(box => {
     }
     o += `<text x="${f1((x(lo) + x(700)) / 2)}" y="${base - 12}" text-anchor="middle" fill="#8f9dc0" font-size="13">Visible light</text>`;
     o += `<text x="${x(940)}" y="${base - 12}" text-anchor="middle" fill="#8f9dc0" font-size="13">Near-infrared</text>`;
-    const anchors = {755: 'end', 808: 'start', 1064: 'end'};
+    const anchors = {760: 'end', 808: 'start', 1060: 'end'};
     WL.forEach(w => {
       const X = x(w.nm), a = anchors[w.nm], dx = a === 'end' ? -8 : 8;
       o += `<line x1="${X}" x2="${X}" y1="6" y2="${base + 4}" stroke="${w.c}" stroke-width="2"/><circle cx="${X}" cy="${base}" r="5" fill="${w.c}"/>`;
@@ -150,7 +150,7 @@ document.querySelectorAll('.ruler').forEach(box => {
   roRuler.observe(box);
 });
 
-/* Melanin absorption chart (relative to 755 nm, mu_a proportional to wavelength^-3.5) */
+/* Melanin absorption chart (relative to 760 nm, mu_a proportional to wavelength^-3.5) */
 const ab = document.getElementById('absorb');
 if (ab) {
   const drawAbs = () => {
@@ -160,7 +160,7 @@ if (ab) {
     const lo = 700, hi = 1100, ymax = 1.4;
     const X = nm => m.l + (nm - lo) / (hi - lo) * (W - m.l - m.r);
     const Y = v => H - m.b - v / ymax * (H - m.t - m.b);
-    const rel = nm => Math.pow(nm / 755, -3.5);
+    const rel = nm => Math.pow(nm / 760, -3.5);
     let line = '', area = `M${f1(X(lo))} ${f1(Y(0))}`;
     for (let n = lo; n <= hi; n += 5) { const p = `${f1(X(n))} ${f1(Y(rel(n)))}`; line += (n === lo ? 'M' : 'L') + p; area += 'L' + p; }
     area += `L${f1(X(hi))} ${f1(Y(0))}Z`;
